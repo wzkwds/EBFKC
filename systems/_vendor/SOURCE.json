@@ -1,0 +1,15 @@
+{
+  "project": "samplingdb",
+  "url": "https://github.com/h2o64/samplingdb",
+  "revision": "c0145cdac89d99233eba9b70761ad4977e02bd0c",
+  "upstream_file": "samplingdb/targets/forcefield.py",
+  "license": "MIT",
+  "license_file": "LICENSE.samplingdb",
+  "imported_from": "imperfect-inference-time-scaling-rebuttal/examples/_vendor/samplingdb_forcefield.py",
+  "local_changes": [
+    "energy_cut=None disables high-energy softening",
+    "Compilation cache configuration supports PyTorch 2.5 and newer",
+    "Bond, angle and torsion indices explicitly use int64 across NumPy platforms"
+  ],
+  "sha256": "b4cb61c502b618786c2e7944b9fdb3e5c6b7ec4cb4a58474758484e416fc1a78"
+}

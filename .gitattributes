@@ -1,0 +1,5 @@
+# Keep the checksummed molecular assets byte-identical on all platforms.
+systems/**/*.pdb text eol=lf
+systems/_vendor/samplingdb_forcefield.py text eol=lf
+checkpoint/*.pt binary
+scripts/*.sh text eol=lf

@@ -1,0 +1,50 @@
+{
+  "format_version": 1,
+  "experiment": {
+    "system": "aldp",
+    "task": "annealing",
+    "train_temperature": 800.0,
+    "target_temperature": 300.0,
+    "coordinate_unit": "nanometer",
+    "data_shape": [
+      22,
+      3
+    ],
+    "physical_system": {
+      "force_field": "AMBER ff96",
+      "implicit_solvent": "OBC1 GBSA",
+      "constraints": "none"
+    },
+    "sigma_min": 0.002,
+    "sigma_max": 80.0,
+    "use_ema": true
+  },
+  "assets": {
+    "checkpoint": {
+      "path": "../checkpoint/ala2_800K_ebm.pt"
+    },
+    "base_reference": {
+      "path": "aldp_rne_800K.pt",
+      "frames": 150000
+    },
+    "target_reference": {
+      "path": "aldp_rne_300K.pt",
+      "frames": 210384
+    }
+  },
+  "initialization_checkpoints": [
+    {
+      "path": "aldp_rne_800K_h32_l4_s175400_score.pt"
+    }
+  ],
+  "acquisition": {
+    "kind": "explicit_local_files",
+    "entrypoint": "prepare_aldp.py",
+    "arguments": [
+      "--checkpoint",
+      "--base-reference",
+      "--target-reference"
+    ],
+    "description": "Use checkpoint/ala2_800K_ebm.pt with the 800 K and 300 K RNE ALDP reference files."
+  }
+}

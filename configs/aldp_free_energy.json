@@ -1,0 +1,56 @@
+{
+  "format_version": 1,
+  "system": "aldp",
+  "temperature": 300.0,
+  "coordinate_unit": "nanometer",
+  "atoms": 22,
+  "force_field": "AMBER ff96",
+  "implicit_solvent": "OBC1 GBSA",
+  "constraints": "none",
+  "chirality": [
+    1
+  ],
+  "cv": "phi",
+  "cv_atoms": [
+    4,
+    6,
+    8,
+    14
+  ],
+  "assets": {
+    "checkpoint": "checkpoint/ala2_300K_ebm.pt"
+  },
+  "sampling": {
+    "particles": 200,
+    "steps": 1000,
+    "windows": 25,
+    "spring": 100.0,
+    "sigma_min": 0.002,
+    "sigma_max": 80.0,
+    "grid_rho": 7.0,
+    "correction_start": 0.999,
+    "correction_power": 3.0,
+    "reward_start": 0.9988,
+    "positive_reward_start": 0.9988,
+    "reward_power": 1.0,
+    "blend_sigma": 0.008,
+    "spatial_fd_eps": 0.0001,
+    "laplacian_probes": 4,
+    "probe_distribution": "rademacher",
+    "derivative_batch_size": 256,
+    "ess_threshold": 0.9,
+    "vcg_ridge": 1e-06
+  },
+  "moves": {
+    "alive_cutoff_beta_u": 10.0,
+    "mala_start_step": null,
+    "mala_interval": 25,
+    "mala_steps": 2,
+    "resampling_mala_steps": 4,
+    "terminal_mala_steps": 5,
+    "terminal_mala_step_size": 1.5e-06,
+    "torsion_sweeps": 1,
+    "terminal_torsion_sweeps": 5,
+    "torsion_max_angle": 0.5
+  }
+}

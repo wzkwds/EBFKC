@@ -1,0 +1,41 @@
+{
+  "source_revision": "0ecd3dc3878bac6a3ee77b0b578c49ca8bfa995d",
+  "files": {
+    "checkpoint/dw4_ebm.pt": {
+      "sha256": "f9091d41a183cfe18081592d84896232f4ffb017ddb6ae6ea9b8f02efaabf7ef"
+    },
+    "checkpoint/lj13_ebm.pt": {
+      "sha256": "65f2cfb783374479a3d26f40ed15bc6fa0b73a45e96f370269d8156efa594d78"
+    },
+    "checkpoint/ala2_300K_ebm.pt": {
+      "sha256": "b3415eb66f5aa3da9e3a0d37a074ae60c0c066598e0a917fe3013175772e4421",
+      "source": "checkpoint/aldp_rne_300K_h32_l4_s246200.pt",
+      "source_sha256": "34518cac3d8f6c976b1e0b73fd339f6f2c37ea6d5c4f3fa91aad44a1acd3bc8e"
+    },
+    "checkpoint/ala4_300K_ebm.pt": {
+      "sha256": "6907d38c97f8213db6b253eb2a3c53ff215e71eeb45364fd08b73da8728715c4",
+      "source": "checkpoint/ala4_reference_300K_unconstrained_h128_l6_score140000_s140000_score.pt",
+      "source_sha256": "6907d38c97f8213db6b253eb2a3c53ff215e71eeb45364fd08b73da8728715c4"
+    },
+    "systems/ala4/AAA.pdb": {
+      "sha256": "e282795c23c67d7699e945ba30b5abb2d807ed2fa33b0d60db56eb076b9ab8b6",
+      "source": "examples/assets/ala4/AAA.pdb",
+      "source_sha256": "e282795c23c67d7699e945ba30b5abb2d807ed2fa33b0d60db56eb076b9ab8b6",
+      "original_url": "https://ftp.mi.fu-berlin.de/pub/cmb-data/bgmol/systems/minipeptides/AAA.pdb"
+    },
+    "checkpoint/ala2_800K_ebm.pt": {
+      "sha256": "8737bc3325c640d103be3a5ca44d16cd20a6bfd5258ad6c90174dd98d69f0723",
+      "source": "checkpoint/aldp_rne_800K_h32_l4_s175400.pt",
+      "source_sha256": "8bec3b3e58a9ee3ba835d2bc1777978dd2eb6cdb7a3fcb94ebd4938678f339f5"
+    },
+    "aldp_rne_800K.pt": {
+      "sha256": "13834ac1bb7bfa82bf1a62b4a004623ed84b81876020c6703c9db95041661d7b"
+    },
+    "aldp_rne_300K.pt": {
+      "sha256": "19300fd4a7ccfabc17b82df6542a157c9e23fd04aa17ac094580d90f24d03fa7"
+    },
+    "aldp_rne_800K_h32_l4_s175400_score.pt": {
+      "sha256": "a84905b3fcdba137ec6341e48ec32bb7fe01445b79aa75f1c6150e4cb12853a0"
+    }
+  }
+}
