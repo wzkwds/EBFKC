@@ -1,6 +1,5 @@
 # EBFKC
 
-[![ICLR 2027](https://img.shields.io/badge/ICLR-2027-6554C0)](#citation)
 [![arXiv](https://img.shields.io/badge/arXiv-2610.01933-b31b1b)](https://arxiv.org/abs/2610.01933)
 
 **[Error-Corrected Inference-Time Scaling for Imperfect Diffusion Models](https://arxiv.org/abs/2610.01933)**
