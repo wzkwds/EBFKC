@@ -11,7 +11,7 @@ from pathlib import Path
 from methods.aldp import MolecularMoveConfig
 from methods.potentials import METHODS
 from methods.umbrella_sampling import sampler_settings, schedules
-from systems.free_energy_inputs import SYSTEMS, ala4_checkpoint_asset, preset
+from systems.free_energy_inputs import CUSTOM_CHECKPOINT_SOURCES, SYSTEMS, checkpoint_asset, preset
 
 
 DEFAULT_METHOD = "ebfkc-eat"
@@ -30,7 +30,8 @@ def build_parser():
     parser.add_argument("--output-dir", type=Path, default=Path("results"))
     parser.add_argument("--window-index", type=int, help="Only run this zero-based window, without MBAR")
     parser.add_argument("--checkpoint", type=Path,
-                        help="Relocated checkpoint or a 300 K Ala-4 checkpoint from train_ebm.py")
+                        help="Use a compatible 300 K Ala-2 checkpoint or an Ala-4 model from train_ebm.py. "
+                             "On resume, supply the same checkpoint at its new location.")
 
     # Omitted sampling options inherit the preset or the saved run value.
     umbrella = parser.add_argument_group("umbrella windows")
@@ -84,8 +85,7 @@ def build_parser():
 
 def build_config(system, method, args):
     data = preset(system)
-    if system == "ala4" and args.checkpoint is not None:
-        data["assets"]["checkpoint"] = ala4_checkpoint_asset(data, args.checkpoint)
+    data["assets"]["checkpoint"] = checkpoint_asset(data, args.checkpoint)
     sampling = data.pop("sampling")
     sampling.update(
         seeds=[42], dtype="float32", energy_backend="torch", torch_energy_compile=False,
@@ -124,12 +124,12 @@ def validate_config(config):
         config = {**config, "assets": {k: v for k, v in config["assets"].items() if k != "reference"}}
     # Offline MBAR needs only the saved checkpoint identity. Sampling verifies the file.
     checkpoint = config.get("assets", {}).get("checkpoint", {})
-    if config["system"] == "ala4" and checkpoint.get("source") == "train_ebm.py":
+    if checkpoint.get("source") == CUSTOM_CHECKPOINT_SOURCES[config["system"]]:
         if (set(checkpoint) != {"source", "path", "sha256"}
                 or not isinstance(checkpoint["path"], str) or not checkpoint["path"]
                 or not isinstance(checkpoint["sha256"], str)
                 or not re.fullmatch("[0-9a-f]{64}", checkpoint["sha256"])):
-            raise ValueError("invalid trained Ala-4 checkpoint record")
+            raise ValueError("invalid custom checkpoint record")
         spec["assets"]["checkpoint"] = checkpoint
     if (config.get("task") != "free_energy" or config["method"] not in METHODS
             or any(config.get(k) != v for k, v in spec.items() if k not in {"sampling", "moves"})):
